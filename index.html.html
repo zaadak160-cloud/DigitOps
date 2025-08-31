@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="DigitOps Consulting - استشارات رقمية لتحسين الأداء التشغيلي وإدارة المشاريع.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <title>DigitOps Consulting - استشارات رقمية</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.8;
+      direction: rtl;
+    }
+    header {
+      background: #0077B6;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    nav a:hover {
+      color: #90BE6D;
+    }
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+    }
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+      color: #0077B6;
+    }
+    .hero {
+      background: #F1F1F1;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      color: #0077B6;
+      margin-bottom: 1.2rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      color: #555;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      background: #0077B6;
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #005f8e;
+    }
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .service-item {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1.8rem;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .service-item h3 {
+      color: #0077B6;
+      margin-bottom: 1rem;
+    }
+    .about p, .case-study {
+      font-size: 1.15rem;
+      color: #555;
+      text-align: justify;
+      line-height: 2;
+    }
+    .why-us ul {
+      list-style: none;
+      padding: 0;
+      margin: 2rem auto;
+      max-width: 700px;
+      text-align: center;
+    }
+    .why-us li {
+      margin: 1.5rem 0;
+      color: #333;
+      font-weight: 500;
+    }
+    .why-us li::before {
+      content: "✔️";
+      margin-right: 0.7rem;
+      color: #90BE6D;
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: 2.5rem auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 0.6rem;
+      color: #444;
+      font-weight: 500;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 2.5rem;
+      margin-top: 3rem;
+    }
+    footer a {
+      color: #90BE6D;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    [id] {
+      scroll-margin-top: 80px;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 1rem;
+      }
+      nav.active {
+        display: flex;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="logo">DigitOps Consulting</div>
+    <div>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <nav id="main-nav">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من نحن</a>
+        <a href="#services">الخدمات</a>
+        <a href="#contact">اتصل بنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- القسم العلوي -->
+  <section id="home" class="hero">
+    <h1>استشارات رقمية لفرقٍ أكثر كفاءة</h1>
+    <p>
+      يسعدنا في DigitOps Consulting استقبال طلبك للحصول على خدمة تشغيل رقمي ذكي. 
+      يرجى تعبئة النموذج التالي لتحديد نوع الخدمة المطلوبة، وسنتواصل معك خلال 24 ساعة لتحديد الخطوة التالية. 
+      جميع البيانات تُعامل بسرية، والهدف هو مساعدتك على تنظيم مشاريعك وتحسين عملياتك بكفاءة.
+    </p>
+    <a href="#contact" class="btn">احجز استشارتك المجانية</a>
+  </section>
+
+  <!-- من نحن -->
+  <section id="about">
+    <h2>من نحن</h2>
+    <p>
+      DigitOps Consulting شريكك الرقمي في رحلة تحسين الأداء التشغيلي. نساعد روّاد الأعمال والشركات الناشئة على إدارة مشاريعهم بكفاءة، باستخدام أدوات رقمية ذكية وحلول مخصصة.
+      نؤمن أن النجاح لا يأتي من الفوضى، بل من التنظيم الذكي، والتخطيط الدقيق، والتنفيذ السريع.
+      فريقنا متخصص في تحويل الأفكار إلى خطط عمل واضحة، وتحويل الرسائل إلى مهام منظمة، وتحسين العمليات التشغيلية بدون تعقيد.
+    </p>
+  </section>
+
+  <!-- الخدمات -->
+  <section id="services" style="background:#F1F1F1;">
+    <h2>خدماتنا</h2>
+    <div class="service-list">
+      <div class="service-item">
+        <h3>إدارة المشاريع الرقمية</h3>
+        <p>نُنظم مشاريعك باستخدام أدوات مثل Trello وNotion، مع خرائط طريق واضحة ومتابعة يومية.</p>
+      </div>
+      <div class="service-item">
+        <h3>تحسين العمليات التشغيلية</h3>
+        <p>نُحلّل سير العمل، نُحدد نقاط الهدر، ونُقدّم حلولًا عملية لتحسين الكفاءة.</p>
+      </div>
+      <div class="service-item">
+        <h3>تدريب الفرق</h3>
+        <p>نُدرّب فرقك على استخدام الأدوات الرقمية بكفاءة، مع جلسات تفاعلية وتطبيقات عملية.</p>
+      </div>
+      <div class="service-item">
+        <h3>باقات مخصصة</h3>
+        <p>حلول مخصصة للشركات الناشئة والمؤسسات الصغيرة، تبدأ من 4 أسابيع وتُنفَّذ خطوة بخطوة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- لماذا نحن؟ -->
+  <section class="why-us">
+    <h2>لماذا نحن؟</h2>
+    <ul>
+      <li>من الرسائل إلى المهام</li>
+      <li>من البريد إلى الخطة</li>
+      <li>من الفوضى إلى النظام</li>
+      <li>حلول عملية بدون تعقيد</li>
+      <li>نركز على ما يُحدث فرقًا حقيقيًا</li>
+    </ul>
+  </section>
+
+  <!-- دراسة حالة -->
+  <section>
+    <h2>دراسة حالة</h2>
+    <div class="case-study">
+      <p>
+        ساعدنا شركة ناشئة في قطاع التكنولوجيا على تنظيم عملياتها التشغيلية خلال 6 أسابيع. بدأنا بتحليل سير العمل، ثم أعدنا هيكلة مهام الفريق باستخدام Notion، ودرّبنا الفريق على أدوات المتابعة اليومية. النتيجة: انخفاض وقت الاجتماعات بنسبة 40%، وزيادة إنجاز المهام بنسبة 60% خلال شهر واحد فقط.
+      </p>
+    </div>
+  </section>
+
+  <!-- نموذج الطلب -->
+  <section id="contact">
+    <h2>ابدأ مشروعك الآن</h2>
+    <form class="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdQwUv9v7nZ6X6w0Vh3j4XqY6Q8J5vY6rY7vY7vY7vY7vY7vY7/formResponse" method="POST" target="_self">
+      <label>الاسم الكامل</label>
+      <input type="text" name="entry.1757643397" placeholder="أدخل اسمك الكامل" required />
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" name="entry.1815909988" placeholder="example@email.com" required />
+
+      <label>رقم واتساب</label>
+      <input type="text" name="entry.1205696254" placeholder="+966 5X XXX XXXX" required />
+
+      <label>نوع الخدمة المطلوبة</label>
+      <select name="entry.1585787579" required>
+        <option value="">اختر الخدمة</option>
+        <option value="إدارة المشاريع الرقمية">إدارة المشاريع الرقمية</option>
+        <option value="تحسين العمليات التشغيلية">تحسين العمليات التشغيلية</option>
+        <option value="تدريب الفرق على الأدوات الذكية">تدريب الفرق على الأدوات الذكية</option>
+        <option value="باقات مخصصة للشركات الناشئة">باقات مخصصة للشركات الناشئة</option>
+      </select>
+
+      <label>رسالة أو ملاحظات</label>
+      <textarea name="entry.1030863856" rows="4" placeholder="أخبرنا بمشروعك..."></textarea>
+
+      <label>
+        <input type="checkbox" name="entry.1783297660" value="موافق" style="margin-left: 0.5rem;" />
+        الموافقة على التواصل عبر واتساب
+      </label>
+
+      <button type="submit" class="btn">إرسال الطلب</button>
+    </form>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    <p>&copy; 2025 DigitOps Consulting. جميع الحقوق محفوظة.</p>
+    <p><a href="mailto:info@digitops.com">info@digitops.com</a> | +966 5X XXX XXXX</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('main-nav');
+      nav.classList.toggle('active');
+    }
+  </script>
+
+</body>
+</html>
